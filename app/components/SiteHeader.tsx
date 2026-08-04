@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 
 const navigation = [
   ["Home", "/"],
-  ["Gowns", "/gowns/"],
-  ["Custom", "/custom/"],
+  ["Our gowns", "/gowns/"],
+  ["Custom bridal", "/custom/"],
   ["Alterations", "/alterations/"],
   ["Meet Maliah", "/maliah/"],
-  ["Visit & FAQ", "/visit/"],
+  ["Visit", "/visit/"],
 ] as const;
 
 export function SiteHeader() {
@@ -49,11 +49,10 @@ export function SiteHeader() {
             <Link href={href} key={href} onClick={() => setOpen(false)}>{label}</Link>
           ))}
           <Link className="nav-appointment" href="/appointment/" onClick={() => setOpen(false)}>
-            Request an appointment
+            Plan my visit
           </Link>
         </nav>
       </div>
     </header>
   );
 }
-

@@ -14,31 +14,31 @@ async function render(path = "/") {
 }
 
 const routes = [
-  ["/", "A gown should feel like it was waiting for you."],
-  ["/gowns", "Begin with how you want to feel."],
-  ["/custom", "A personal gown begins with a real conversation."],
-  ["/alterations", "The right fit begins with the right questions."],
-  ["/maliah", "Design begins with paying attention."],
-  ["/visit", "Know where to go. Understand what comes next."],
-  ["/appointment", "A quiet first step."],
+  ["/", "Let&#x27;s find what feels like you."],
+  ["/gowns/", "You do not need to know the name of every silhouette."],
+  ["/custom/", "If the gown in your mind does not exist yet"],
+  ["/alterations/", "Now let&#x27;s help it feel like yours."],
+  ["/maliah/", "Welcome. I&#x27;m glad you&#x27;re here."],
+  ["/visit/", "When you&#x27;re ready, we&#x27;ll be here."],
+  ["/appointment/", "Tell us a little about your day."],
 ];
 
-test("server-renders all seven public sample routes", async () => {
+test("server-renders all seven bride-centered routes", async () => {
   for (const [path, expected] of routes) {
     const response = await render(path);
     assert.equal(response.status, 200, path);
     assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i, path);
     const html = await response.text();
     assert.match(html, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), path);
-    assert.match(html, /Private design preview/i, path);
+    assert.match(html, /Website review/i, path);
     assert.doesNotMatch(html, /codex-preview|Starter Project|Your site is taking shape/i, path);
   }
 });
 
 test("keeps appointment behavior honest and local", async () => {
   const page = await readFile(new URL("../app/components/AppointmentForm.tsx", import.meta.url), "utf8");
-  assert.match(page, /No appointment request was sent/);
-  assert.match(page, /No information leaves this page/);
+  assert.match(page, /does not send your information/i);
+  assert.match(page, /remain in this browser only/i);
   assert.match(page, /preventDefault\(\)/);
   assert.doesNotMatch(page, /fetch\(|XMLHttpRequest|localStorage|sessionStorage|mailto:|action=/i);
 });
@@ -49,15 +49,18 @@ test("rejects unverified claims and fake social proof", async () => {
   const source = (await Promise.all(files.filter((url) => /\.(tsx|css)$/.test(url.pathname)).map((url) => readFile(url, "utf8")))).join("\n");
   assert.doesNotMatch(source, /30 years|licensed fashion designer|award-winning|five-star service|testimonial|current inventory/i);
   assert.doesNotMatch(source, /\$\d|available appointment|guaranteed|same-day/i);
-  assert.match(source, /owner confirmation/i);
+  assert.match(source, /website review/i);
 });
 
 test("ships the project image and removes the disposable starter", async () => {
   await access(new URL("../public/images/atelier-hero.png", import.meta.url));
+  await access(new URL("../public/images/atelier-lace-detail.jpg", import.meta.url));
+  await access(new URL("../public/images/gown-collection.jpg", import.meta.url));
   await access(new URL("../public/favicon.png", import.meta.url));
   await assert.rejects(access(new URL("../app/_sites-preview", import.meta.url)));
   const packageJson = await readFile(new URL("../package.json", import.meta.url), "utf8");
   assert.doesNotMatch(packageJson, /react-loading-skeleton|site-creator-vinext-starter/);
+  assert.match(packageJson, /build:pages/);
 });
 
 async function collect(directory) {

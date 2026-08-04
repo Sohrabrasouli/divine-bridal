@@ -11,24 +11,24 @@ export const metadata: Metadata = {
 const paths = [
   {
     number: "01",
-    title: "Find my gown",
-    copy: "Explore the bridal experience and prepare for your visit.",
+    title: "I want to find my gown",
+    copy: "Let’s explore shape, fabric, and feeling until something begins to feel like you.",
     href: "/gowns/",
-    cta: "Begin with gowns",
+    cta: "Explore gowns",
   },
   {
     number: "02",
-    title: "Create a custom gown",
-    copy: "Begin with your ideas, your celebration, and a design conversation.",
+    title: "I have a gown in mind",
+    copy: "Bring the idea, the inspiration, or the detail you have not been able to find.",
     href: "/custom/",
-    cta: "Begin with a vision",
+    cta: "Talk about custom",
   },
   {
     number: "03",
-    title: "Alter my dress",
-    copy: "Ask about fit, timing, and the next step for a gown you already love.",
+    title: "I need help with fit",
+    copy: "Tell us about the dress, your date, and what you want to feel more comfortable in.",
     href: "/alterations/",
-    cta: "Begin with fit",
+    cta: "Ask about alterations",
   },
 ];
 
@@ -37,42 +37,42 @@ export default function Home() {
     <main id="main-content">
       <section className="home-hero page-shell" aria-labelledby="home-title">
         <div className="hero-copy reveal">
-          <p className="eyebrow">Divine Bridal Co. <span aria-hidden="true">/</span> Richmond, Virginia</p>
-          <h1 id="home-title">A gown should feel like it was waiting for you.</h1>
+          <p className="eyebrow">Welcome, bride-to-be</p>
+          <h1 id="home-title">You&apos;ve imagined the moment. Let&apos;s find what feels like you.</h1>
           <p className="hero-lede">
-            Explore bridal gowns, custom possibilities, and thoughtful fitting
-            support at Divine Bridal Co.
+            Come with a clear vision, a few saved pictures, or no idea where to
+            begin. We&apos;ll listen first, then help you explore wedding gowns,
+            custom bridal, and thoughtful alterations in Richmond.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/appointment/">
-              Request a private appointment
+              Plan my visit
             </Link>
             <a className="text-link" href="#begin">
-              Choose where to begin <span aria-hidden="true">↓</span>
+              Choose my starting point <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
-        <div className="hero-art reveal reveal-delay" aria-label="Bridal atelier visual direction">
+        <div className="hero-art reveal reveal-delay" aria-label="A wedding gown being carefully shaped in a bridal atelier">
           <EditorialImage priority position="center" />
-          <p className="image-note">Private visual direction sample</p>
         </div>
       </section>
 
       <section className="detail-strip" aria-label="Divine Bridal overview">
         <div className="page-shell detail-strip-inner">
-          <p><span>Place</span> Richmond, Virginia</p>
-          <p><span>Approach</span> Designer-led bridal</p>
-          <p><span>Your first step</span> A private conversation</p>
+          <p><span>Come as you are</span> You do not need every answer</p>
+          <p><span>Begin with</span> Gowns · custom · alterations</p>
+          <p><span>Visit us in</span> Richmond, Virginia</p>
         </div>
       </section>
 
       <section className="path-section page-shell" id="begin" aria-labelledby="begin-title">
         <div className="section-intro">
-          <p className="eyebrow">Choose your beginning</p>
-          <h2 id="begin-title">Three different needs. One thoughtful next step.</h2>
+          <p className="eyebrow">Where would you like to begin?</p>
+          <h2 id="begin-title">Your visit should begin with you.</h2>
           <p>
-            You do not need to know every answer before you visit. Start with the
-            kind of help you are looking for.
+            This is a special decision, but it does not have to feel intimidating.
+            Choose the sentence that sounds most like where you are today.
           </p>
         </div>
         <div className="path-list">
@@ -94,18 +94,21 @@ export default function Home() {
 
       <section className="story-section">
         <div className="page-shell story-grid">
-          <div className="story-art" aria-hidden="true">
-            <span className="monogram">D</span>
-            <span className="orbit orbit-one" />
-            <span className="orbit orbit-two" />
+          <div className="story-art">
+            <EditorialImage
+              src="/images/atelier-lace-detail.jpg"
+              alt="Designer hands attending to the lace and beadwork of an ivory wedding gown"
+              className="story-photo"
+            />
           </div>
           <div className="story-copy">
-            <p className="eyebrow">The Divine Bridal approach</p>
-            <h2>A designer&apos;s eye, a bride&apos;s experience.</h2>
+            <p className="eyebrow">Care lives in the details</p>
+            <h2>We want you to feel seen before you feel decided.</h2>
             <p>
-              Divine Bridal brings the gown, the design conversation, and the final
-              fit into one thoughtful journey. The purpose of the first appointment
-              is simple: understand what you need and help you take the right next step.
+              Your wedding is not an ordinary day, and this should not feel like an
+              ordinary shopping trip. At Divine Bridal, the conversation begins with
+              your celebration, your comfort, and the way you hope to feel when the
+              room turns to see you.
             </p>
             <Link className="text-link" href="/maliah/">
               Meet Maliah <span aria-hidden="true">→</span>
@@ -114,32 +117,52 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="social-proof-section page-shell" aria-labelledby="social-title">
+        <div className="social-proof-copy">
+          <p className="eyebrow">From the Richmond boutique</p>
+          <h2 id="social-title">Wedding gowns. Custom bridal. Alterations and fit.</h2>
+          <p>
+            These are the services Divine Bridal shares publicly with Richmond brides.
+            Visit the Instagram page for recent gowns and moments from the boutique.
+          </p>
+          <a className="text-link" href="https://www.instagram.com/divine_bridalco/" target="_blank" rel="noreferrer">
+            See @divine_bridalco <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <EditorialImage
+          src="/images/gown-collection.jpg"
+          alt="A carefully curated row of ivory wedding gowns in a warm bridal boutique"
+          position="right"
+          className="social-proof-image"
+        />
+      </section>
+
       <section className="visit-promise page-shell" aria-labelledby="visit-promise-title">
         <div className="section-intro compact">
-          <p className="eyebrow">What your first visit should give you</p>
-          <h2 id="visit-promise-title">Clarity before commitment.</h2>
+          <p className="eyebrow">What we want for your visit</p>
+          <h2 id="visit-promise-title">Less pressure. More possibility.</h2>
         </div>
         <div className="promise-list">
-          <p><span>01</span>A clear starting point</p>
-          <p><span>02</span>Space to explore</p>
-          <p><span>03</span>Honest next steps</p>
+          <p><span>01</span>Time to tell us about you</p>
+          <p><span>02</span>Space to notice what feels right</p>
+          <p><span>03</span>A clear and honest next step</p>
         </div>
       </section>
 
       <section className="closing-cta">
         <div className="page-shell closing-cta-inner">
           <div>
-            <p className="eyebrow light">Before you visit</p>
-            <h2>Tell us what kind of help you need.</h2>
+            <p className="eyebrow light">Your first step can be simple</p>
+            <h2>Tell us about the moment you are preparing for.</h2>
           </div>
           <div>
             <p>
-              Share the service you need, your wedding date or event timing, and
-              how you would like us to contact you. Divine Bridal will confirm the
-              next step directly.
+              Share your date, where you would like to begin, and anything you want
+              us to understand before you arrive. You do not need to have the rest
+              figured out yet.
             </p>
             <Link className="button button-light" href="/appointment/">
-              Request an appointment
+              Plan my visit
             </Link>
           </div>
         </div>

@@ -2,16 +2,25 @@ type EditorialImageProps = {
   priority?: boolean;
   position?: "left" | "center" | "right";
   className?: string;
+  src?: string;
+  alt?: string;
 };
 
-export function EditorialImage({ priority = false, position = "center", className = "" }: EditorialImageProps) {
+export function EditorialImage({
+  priority = false,
+  position = "center",
+  className = "",
+  src = "/images/atelier-hero.png",
+  alt = "Ivory wedding gown being shaped by hand in a bridal atelier",
+}: EditorialImageProps) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
   return (
     <div className={`editorial-image editorial-image-${position} ${className}`.trim()}>
-      {/* vinext's local image optimizer is not available in this private preview. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/atelier-hero.png"
-        alt="Ivory gown being shaped by hand on a dress form in a bridal atelier"
+        src={`${basePath}${src}`}
+        alt={alt}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"

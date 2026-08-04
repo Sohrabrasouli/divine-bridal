@@ -7,11 +7,11 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  ["Do I need an appointment?", "The current public profile invites brides to book. The final website will explain the confirmed appointment policy after owner review."],
-  ["May I bring guests?", "The guest policy still needs to be confirmed by the owner before it is published."],
-  ["What sizes and price ranges are available?", "Inventory, sizes, designers, and public price guidance remain pending owner confirmation."],
-  ["How early should I begin?", "The right timing depends on the service and the confirmed boutique process. Share your event date when you request help."],
-  ["What should I bring?", "The finished appointment confirmation will provide the preparation details approved by Divine Bridal."],
+  ["How do I begin?", "Choose the kind of help you need and share your event date. This website review does not send requests yet, so please call Divine Bridal at (804) 320-1415 to confirm your visit."],
+  ["May I bring guests?", "Ask when your visit is confirmed so Divine Bridal can explain the current guest policy and help you plan a comfortable appointment."],
+  ["What sizes and price ranges are available?", "The gown selection can change. Call ahead if you need guidance about current sizes, styles, or price ranges before you visit."],
+  ["How early should I begin?", "The right timing depends on whether you are looking for a gown, discussing custom bridal, or asking about alterations. Share your date as early as you can."],
+  ["What should I bring?", "Bring any inspiration that helps, your event date, and an open mind. Divine Bridal can tell you if anything more specific is needed when your visit is confirmed."],
 ];
 
 export default function VisitPage() {
@@ -19,22 +19,25 @@ export default function VisitPage() {
     <main id="main-content">
       <section className="visit-hero page-shell">
         <div>
-          <p className="eyebrow">Visit Divine Bridal</p>
-          <h1>Know where to go. Understand what comes next.</h1>
-          <p>Publicly observed location and phone details are shown for private review and require owner confirmation before release.</p>
-          <Link className="button button-primary" href="/appointment/">Request a private appointment</Link>
+          <p className="eyebrow">Visit Divine Bridal in Richmond</p>
+          <h1>When you&apos;re ready, we&apos;ll be here.</h1>
+          <p>Come to talk about wedding gowns, custom bridal, or the fit of a dress you already love. Start with the visit planner, then call the boutique to confirm the details.</p>
+          <div className="visit-actions">
+            <Link className="button button-primary" href="/appointment/">Plan my visit</Link>
+            <a className="text-link" href="tel:+18043201415">Call Divine Bridal</a>
+          </div>
         </div>
         <address className="address-panel">
           <span>Richmond, Virginia</span>
           <strong>9550 Midlothian Turnpike<br />Suite 102<br />Richmond, VA 23235</strong>
           <a href="tel:+18043201415">(804) 320-1415</a>
-          <small>Owner confirmation required before publication.</small>
+          <a className="address-directions" href="https://www.google.com/maps/search/?api=1&query=9550+Midlothian+Turnpike+Suite+102+Richmond+VA+23235" target="_blank" rel="noreferrer">Open directions ↗</a>
         </address>
       </section>
       <section className="faq-section page-shell" aria-labelledby="faq-title">
         <div className="section-intro compact">
-          <p className="eyebrow">Questions before the visit</p>
-          <h2 id="faq-title">The final website should answer these clearly.</h2>
+          <p className="eyebrow">Before you arrive</p>
+          <h2 id="faq-title">A few questions you may already be carrying.</h2>
         </div>
         <div className="faq-list">
           {faqs.map(([question, answer], index) => (
@@ -48,4 +51,3 @@ export default function VisitPage() {
     </main>
   );
 }
-

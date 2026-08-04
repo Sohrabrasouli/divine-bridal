@@ -1,16 +1,19 @@
-# Divine Bridal Co. - Private Website Sample
+# Divine Bridal Co. - Website Review
 
-This is a local, non-public website sample for Divine Bridal Co. It demonstrates
-an editorial brand direction, three visitor paths, and a safe appointment-request
-experience without sending or storing customer information.
+This is the bride-centered website review for Divine Bridal Co. It presents wedding
+gowns, custom bridal, alterations, Maliah's welcome, the Richmond visit, and a safe
+appointment-planning experience without sending or storing customer information.
 
 ## Boundaries
 
-- No deployment or public release is authorized.
+- A public GitHub Pages review link may be used for owner and stakeholder review.
 - No appointment, email, calendar event, analytics event, or customer record is created.
-- Address and phone details were publicly observed and still require owner confirmation.
-- The atelier photograph is an original generated sample asset, not Divine Bridal inventory.
-- Biography, credentials, policies, pricing, inventory, customer stories, and real photography remain pending owner approval.
+- Address, phone number, service language, Maliah Sultan's name, and the Instagram
+  handle were rechecked against the business's public Instagram presence on 2026-08-04.
+- All served photographs are original generated review assets, not Divine Bridal
+  inventory, customers, Maliah, or the Divine Bridal premises.
+- Hours, detailed biography, credentials, policies, pricing, inventory, customer
+  stories, and customer photography remain pending owner approval.
 
 ## Local use
 
@@ -20,6 +23,7 @@ Requires Node.js 22.13 or newer.
 npm install
 npm run dev
 npm run build
+npm run build:pages
 npm test
 ```
 
@@ -32,4 +36,3 @@ npm test
 - `/maliah/`
 - `/visit/`
 - `/appointment/`
-

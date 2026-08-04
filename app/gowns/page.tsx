@@ -12,41 +12,49 @@ export default function GownsPage() {
   return (
     <main id="main-content">
       <RouteHero
-        eyebrow="Find my gown"
-        title="Begin with how you want to feel."
-        copy="The first visit is not about knowing every silhouette or fabric. It is a chance to explore, notice what feels right, and understand the next step."
+        eyebrow="Your gown appointment"
+        title="You do not need to know the name of every silhouette."
+        copy="Bring the feeling you want, the pictures you have saved, and the questions you have not been able to answer. We can begin there together."
         service="gown"
         imagePosition="right"
+        imageSrc="/images/gown-collection.jpg"
+        imageAlt="A warm, carefully curated row of ivory wedding gowns"
       />
       <section className="collection-section page-shell" aria-labelledby="collection-title">
         <div className="section-intro">
-          <p className="eyebrow">An editorial preview</p>
-          <h2 id="collection-title">Look closely at what changes the feeling.</h2>
-          <p>These images demonstrate a visual direction, not current Divine Bridal inventory.</p>
+          <p className="eyebrow">What we will notice together</p>
+          <h2 id="collection-title">The right gown is more than the first thing you see.</h2>
+          <p>As you explore, notice what changes your posture, your expression, and the way you move.</p>
         </div>
         <div className="editorial-gallery">
           <figure>
-            <EditorialImage position="left" />
-            <figcaption><span>01</span><strong>Silhouette</strong>Start with shape and movement.</figcaption>
+            <EditorialImage
+              src="/images/gown-collection.jpg"
+              alt="Ivory wedding gowns showing different shapes and fabrics"
+              position="left"
+            />
+            <figcaption><span>01</span><strong>Shape</strong>Notice what makes you stand a little taller.</figcaption>
           </figure>
           <figure className="gallery-raised">
-            <EditorialImage position="center" />
-            <figcaption><span>02</span><strong>Fabric</strong>Notice texture, structure, and light.</figcaption>
+            <EditorialImage
+              src="/images/atelier-lace-detail.jpg"
+              alt="Close view of lace and pearl beadwork on an ivory bridal gown"
+              position="center"
+            />
+            <figcaption><span>02</span><strong>Detail</strong>See what lace, satin, and light bring forward.</figcaption>
           </figure>
           <figure>
             <EditorialImage position="right" />
-            <figcaption><span>03</span><strong>Fit</strong>Let the final feeling come from the details.</figcaption>
+            <figcaption><span>03</span><strong>Feeling</strong>Pay attention to comfort, movement, and ease.</figcaption>
           </figure>
         </div>
-        <p className="sample-disclosure">Private visual direction sample - final collection pending owner approval.</p>
       </section>
       <section className="quiet-cta page-shell">
-        <p className="eyebrow">Your next step</p>
-        <h2>Come with an open mind and a little context.</h2>
-        <p>Share your event timing, what you have already tried, and anything you want to feel or avoid.</p>
-        <Link className="button button-primary" href="/appointment/?service=gown">Request a gown appointment</Link>
+        <p className="eyebrow">Before you come</p>
+        <h2>You can bring a vision—or simply bring yourself.</h2>
+        <p>Tell us your date, what you have already tried, and anything you hope to feel or avoid. A short note is enough.</p>
+        <Link className="button button-primary" href="/appointment/?service=gown">Plan my gown visit</Link>
       </section>
     </main>
   );
 }
-
