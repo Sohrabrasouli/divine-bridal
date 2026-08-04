@@ -14,7 +14,7 @@ async function render(path = "/") {
 }
 
 const routes = [
-  ["/", "Let&#x27;s find what feels like you."],
+  ["/", "This moment</span><span>is yours."],
   ["/gowns/", "You do not need to know the name of every silhouette."],
   ["/custom/", "If the gown in your mind does not exist yet"],
   ["/alterations/", "Now let&#x27;s help it feel like yours."],
@@ -57,10 +57,28 @@ test("ships the project image and removes the disposable starter", async () => {
   await access(new URL("../public/images/atelier-lace-detail.jpg", import.meta.url));
   await access(new URL("../public/images/gown-collection.jpg", import.meta.url));
   await access(new URL("../public/favicon.png", import.meta.url));
+  await access(new URL("../public/media/bridal-fitting-pexels-29659874.mp4", import.meta.url));
+  await access(new URL("../public/media/bridal-fitting-poster.png", import.meta.url));
   await assert.rejects(access(new URL("../app/_sites-preview", import.meta.url)));
   const packageJson = await readFile(new URL("../package.json", import.meta.url), "utf8");
   assert.doesNotMatch(packageJson, /react-loading-skeleton|site-creator-vinext-starter/);
   assert.match(packageJson, /build:pages/);
+});
+
+test("makes the home experience cinematic, interactive, and honest", async () => {
+  const home = await readFile(new URL("../app/components/CinematicHome.tsx", import.meta.url), "utf8");
+  assert.match(home, /<video/);
+  assert.match(home, /autoPlay/);
+  assert.match(home, /muted/);
+  assert.match(home, /playsInline/);
+  assert.match(home, /Pause film/);
+  assert.match(home, /prefers-reduced-motion/);
+  assert.match(home, /role="tablist"/);
+  assert.match(home, /I’m searching/);
+  assert.match(home, /I’m imagining/);
+  assert.match(home, /I need the fit to feel right/);
+  assert.match(home, /For recent gowns and moments shared publicly/);
+  assert.doesNotMatch(home, /our collection|our brides|our boutique photography/i);
 });
 
 async function collect(directory) {

@@ -32,6 +32,34 @@
 - Purpose: local browser icon.
 - Release state: website-review asset.
 
+## `public/media/bridal-fitting-pexels-29659874.mp4`
+
+- Source page: https://www.pexels.com/video/elegant-bridal-dress-adjustment-close-up-29659874/
+- Direct source file: https://videos.pexels.com/video-files/29659874/12759470_1920_1080_25fps.mp4
+- Creator credited by the source page: Agung Pandit Wiguna.
+- License reviewed 2026-08-04: https://www.pexels.com/legal-pages/license/
+- Purpose: cinematic homepage review film showing the care and detail of a bridal fitting.
+- Technical details: 1920 × 1080, 9.6 seconds, H.264 video, no audio track.
+- Claim boundary: this is licensed editorial stock footage. It is not Divine
+  Bridal, a Divine Bridal customer, Maliah, the Richmond premises, or current
+  inventory. Its use does not imply that the creator or people shown endorse
+  Divine Bridal.
+- Release state: approved only as website-review footage. Replace it with
+  approved, real Divine Bridal footage before treating the site as final brand
+  photography.
+
+## `public/media/bridal-fitting-poster.png`
+
+- Source: first-frame poster derived from the Pexels video above.
+- Purpose: immediate, stable visual while the homepage film loads and for reduced-motion visitors.
+- Claim boundary and release state: identical to the source video above.
+
+## `output/cinematic-redesign/02-selected-option-private-fitting-film.png`
+
+- Source: OpenAI built-in image generation, created 2026-08-04.
+- Purpose: selected visual truth for the cinematic homepage implementation and design QA.
+- Release state: internal design reference, not served as customer-facing imagery.
+
 ## Evidence not copied into the application
 
 The Instagram and Google screenshots remain outside the application. Public
