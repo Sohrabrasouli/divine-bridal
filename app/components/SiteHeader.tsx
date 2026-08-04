@@ -1,30 +1,44 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const navigation = [
   ["Home", "/"],
-  ["Gowns", "/gowns/"],
-  ["Custom", "/custom/"],
+  ["Our gowns", "/gowns/"],
+  ["Custom bridal", "/custom/"],
   ["Alterations", "/alterations/"],
   ["Meet Maliah", "/maliah/"],
-  ["Visit & FAQ", "/visit/"],
+  ["Visit", "/visit/"],
 ] as const;
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+
     window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
-    <header className="site-header">
+    <header
+      className={`site-header ${isHome ? "site-header-home" : ""} ${scrolled ? "is-scrolled" : ""} ${open ? "has-open-menu" : ""}`}
+    >
       <div className="page-shell header-inner">
         <Link className="wordmark" href="/" aria-label="Divine Bridal Co. home">
           <span>Divine</span>
@@ -49,11 +63,10 @@ export function SiteHeader() {
             <Link href={href} key={href} onClick={() => setOpen(false)}>{label}</Link>
           ))}
           <Link className="nav-appointment" href="/appointment/" onClick={() => setOpen(false)}>
-            Request an appointment
+            Plan my visit
           </Link>
         </nav>
       </div>
     </header>
   );
 }
-

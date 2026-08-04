@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AppointmentForm } from "../components/AppointmentForm";
 
 export const metadata: Metadata = {
@@ -6,36 +7,26 @@ export const metadata: Metadata = {
   description: "Private appointment-request experience for Divine Bridal Co.",
 };
 
-const allowedServices = ["gown", "custom", "alterations"] as const;
-
-export default async function AppointmentPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string }>;
-}) {
-  const { service } = await searchParams;
-  const initialService = allowedServices.includes(service as (typeof allowedServices)[number])
-    ? (service as (typeof allowedServices)[number])
-    : "";
-
+export default function AppointmentPage() {
   return (
     <main id="main-content" className="appointment-page">
       <div className="page-shell appointment-layout">
         <aside className="appointment-aside">
-          <p className="eyebrow light">Private appointment</p>
-          <h1>A quiet first step.</h1>
+          <p className="eyebrow light">Your visit begins here</p>
+          <h1>Tell us a little about your day.</h1>
           <p>
-            Share enough to help Divine Bridal understand the request. The finished
-            service will confirm the next step directly instead of promising a time
-            or price automatically.
+            You do not need perfect answers. A few thoughtful details help Divine
+            Bridal understand what you are celebrating and where you would like to begin.
           </p>
           <ol>
-            <li><span>01</span>Choose the kind of help.</li>
-            <li><span>02</span>Share your timing and context.</li>
-            <li><span>03</span>Wait for a human confirmation.</li>
+            <li><span>01</span>Choose your starting point.</li>
+            <li><span>02</span>Share your date and what matters to you.</li>
+            <li><span>03</span>Call the boutique to confirm your visit.</li>
           </ol>
         </aside>
-        <AppointmentForm initialService={initialService} />
+        <Suspense fallback={<div className="appointment-form" aria-live="polite">Preparing your visit planner…</div>}>
+          <AppointmentForm />
+        </Suspense>
       </div>
     </main>
   );

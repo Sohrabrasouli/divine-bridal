@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EditorialImage } from "../components/EditorialImage";
 
 export const metadata: Metadata = {
   title: "Meet Maliah",
@@ -10,33 +11,34 @@ export default function MaliahPage() {
   return (
     <main id="main-content">
       <section className="profile-hero page-shell">
-        <div className="profile-mark" aria-hidden="true">
-          <span>M</span>
-          <i />
-        </div>
+        <EditorialImage
+          src="/images/atelier-lace-detail.jpg"
+          alt="Close view of careful lace and beadwork on an ivory bridal gown"
+          position="center"
+          className="profile-image"
+        />
         <div className="profile-copy">
-          <p className="eyebrow">Meet Maliah</p>
-          <h1>Design begins with paying attention.</h1>
+          <p className="eyebrow">Meet Maliah Sultan</p>
+          <h1>Welcome. I&apos;m glad you&apos;re here.</h1>
           <p className="profile-lede">
-            The public Divine Bridal profile names Maliah Sultan as its fashion
-            designer and presents the boutique around gowns, custom bridal, fit,
-            and finish.
+            I&apos;m the fashion designer at Divine Bridal. Our work brings together
+            wedding gowns, custom bridal, alterations, fit, and finish—but your
+            visit begins with something more personal: how you want to feel.
           </p>
           <p>
-            A complete biography, portrait, credentials, and design story will be
-            added only after they are confirmed and approved by the owner.
+            You are welcome to arrive with a clear idea, a folder full of inspiration,
+            or simply a feeling you cannot yet put into words. We will slow down,
+            listen carefully, and begin with the next step that makes sense for you.
           </p>
-          <Link className="button button-primary" href="/appointment/">Request a private appointment</Link>
+          <Link className="button button-primary" href="/appointment/">Plan my visit</Link>
         </div>
       </section>
       <section className="belief-section">
         <div className="page-shell belief-inner">
-          <p className="eyebrow light">The experience we are building</p>
-          <blockquote>“Understand the bride first. Then help her see the right next step.”</blockquote>
-          <p className="sample-disclosure light-text">Working website principle, not a quotation attributed to Maliah.</p>
+          <p className="eyebrow light">Our welcome to every bride</p>
+          <blockquote>Bring the vision you have—or simply bring yourself. We can begin there.</blockquote>
         </div>
       </section>
     </main>
   );
 }
-

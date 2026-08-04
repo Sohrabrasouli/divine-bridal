@@ -7,9 +7,19 @@ type RouteHeroProps = {
   copy: string;
   service?: "gown" | "custom" | "alterations";
   imagePosition?: "left" | "center" | "right";
+  imageSrc?: string;
+  imageAlt?: string;
 };
 
-export function RouteHero({ eyebrow, title, copy, service, imagePosition = "center" }: RouteHeroProps) {
+export function RouteHero({
+  eyebrow,
+  title,
+  copy,
+  service,
+  imagePosition = "center",
+  imageSrc,
+  imageAlt,
+}: RouteHeroProps) {
   const href = service ? `/appointment/?service=${service}` : "/appointment/";
   return (
     <section className="route-hero page-shell">
@@ -17,10 +27,9 @@ export function RouteHero({ eyebrow, title, copy, service, imagePosition = "cent
         <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         <p>{copy}</p>
-        <Link className="button button-primary" href={href}>Request a private appointment</Link>
+        <Link className="button button-primary" href={href}>Plan my visit</Link>
       </div>
-      <EditorialImage position={imagePosition} />
+      <EditorialImage position={imagePosition} src={imageSrc} alt={imageAlt} />
     </section>
   );
 }
-
